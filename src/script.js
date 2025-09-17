@@ -5,7 +5,7 @@ import Nav from "./ui/nav";
 import GeneralUi from "./ui/generalUi";
 
     const experience = new Experience(document.querySelector('canvas.webgl'));
-    // const scrollAnimation = new scroll();
-    // const mouseAnimation = new mouseEffect();
-    // const nav = new Nav();
-    // const generalUi = new GeneralUi();
+    const scrollAnimation = new scroll();
+    const mouseAnimation = new mouseEffect();
+    const nav = new Nav();
+    const generalUi = new GeneralUi();

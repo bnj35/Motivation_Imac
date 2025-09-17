@@ -141,7 +141,7 @@ void main() {
     vec3 gradient = vec3(reveal.r, reveal.g, reveal.b);
     vec3 lcolor = mix(bgColor, gradient, color.r);
 
-    vec3 waterColor = blendDarken(prev.rgb, floodColor , 0.6);
+    vec3 waterColor = blendDarken(prev.rgb, floodColor , 0.9);
     vec3 finalColor = blendDarken(waterColor, lcolor, 0.6);
 
 
