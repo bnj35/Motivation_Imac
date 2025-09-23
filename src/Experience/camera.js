@@ -12,6 +12,7 @@ export default class Camera
         this.canvas = this.experience.canvas;
 
         this.setInstance();
+        
 
     }
 
@@ -27,5 +28,4 @@ export default class Camera
         this.instance.aspect = this.sizes.width / this.sizes.height;
         this.instance.updateProjectionMatrix();
     }
-
 }

@@ -63,7 +63,7 @@ export default class reveal {
             plane.material.color.setHex(RandHexacolor());
             plane.position.set(
                 (Math.random() - 0.5) * 30,
-                0,
+                (Math.random() - 0.5) * 40,
                 (Math.random() - 0.5) * 50
             );
             plane.scale.setScalar(Math.random() * 0.5 + 0.5);

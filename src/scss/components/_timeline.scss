@@ -1,26 +1,28 @@
 .timeline-container {
   position: relative;
+  z-index: 60; /* keep timeline above following sections while pinned */
   width: 100%;
   height: 100%;
   overflow: visible;
-  margin-block: 5rem;
+  padding: 5rem;
 
   .timeline-track {
     position: relative;
     width: 100%;
     overflow: visible;
-    margin-left: 25%;
-    margin-block: 10rem;
+    display: block; /* left-align the internal timeline list so padding-left centers the first item */
+    min-height: 300px;
 
-    #timeline {
-      display: flex;
-      position: relative;
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      width: max-content;
-      will-change: transform;
-      margin-right: 400px;
+  #timeline {
+  display: flex;
+  position: relative;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: max-content;
+  will-change: transform;
+  padding-left: 0;
+  padding-right: 0;
 
       &::after {
         content: "";
@@ -35,10 +37,18 @@
 
       .timeline-item {
         position: relative;
-        min-width: 500px;
-        max-width: 500px;
-        margin-right: 100px;
-        padding: 20px;
+        min-width: 320px;
+        max-width: 320px;
+        margin-right: 140px;
+        padding: 18px;
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+        will-change: transform, opacity;
+        z-index: 70; /* ensure individual cards float above any following content */
+
+        &:last-child {
+          margin-right: 0; /* last item spacing handled by side padding */
+        }
 
         .timeline-icon {
           position: absolute;
@@ -49,41 +59,69 @@
           background-color: $white;
           border-radius: 50%;
           transform: translate(-50%, -50%);
+          z-index: 2;
+          transition: all 0.3s ease;
         }
 
         .timeline-content {
-          background-color: $black(0, 0, 0, 0.21);
+          background-color: rgba(0, 0, 0, 0.21);
           height: 200px;
           padding: 20px;
           border-radius: 8px;
-          transition: transform 0.3s ease;
+          transition: all 0.4s ease;
           backdrop-filter: blur(10px);
           box-shadow: 0 0 8px $white-alpha;
 
           h3 {
             margin-top: 0;
             color: $grey;
+            transition: color 0.3s ease;
           }
 
           p {
             margin-bottom: 0;
             color: $grey;
+            transition: color 0.3s ease;
           }
         }
 
-        &.active .timeline-content {
-          transition: all 0.3s ease;
-          background-color: $black(0, 0, 0, 0.611);
-          transform: scale(1.05);
-          transform: translateY(0);
-          h3 {
-            color: $white;
+        &.active {
+          .timeline-content {
+            background-color: rgba(0, 0, 0, 0.611);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px $white-alpha;
+
+            h3 {
+              color: $white;
+            }
+
+            p {
+              color: $white;
+            }
           }
-          p {
-            color: $white;
+
+          .timeline-icon {
+            background-color: $white;
+            transform: translate(-50%, -50%) scale(1.3);
+          }
+        }
+
+        &.visible {
+          .timeline-content {
+            backdrop-filter: blur(15px);
           }
         }
       }
+    }
+  }
+
+  /* Responsive: smaller items and margins on small screens */
+  @media (max-width: 600px) {
+    .timeline-track #timeline .timeline-item {
+      min-width: 260px;
+      max-width: 260px;
+      margin-right: 40px;
+      padding: 14px;
     }
   }
 
